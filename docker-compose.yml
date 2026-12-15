@@ -1,0 +1,20 @@
+# EMBA 論文寫作平台 — Docker 單機版
+# 用法：docker compose up -d  →  開 http://localhost:8000（首次 admin / admin，登入後強制改密碼）
+services:
+  emba-thesis:
+    image: emba-thesis-platform:1.4.0
+    container_name: emba-thesis
+    ports:
+      - "8000:8000"
+    volumes:
+      - emba-data:/data
+    restart: unless-stopped
+    environment:
+      # 如需改用 PostgreSQL，取消下一行註解並填連線字串（預設 SQLite 存 volume）
+      # DATABASE_URL: postgresql://user:password@host:5432/emba
+      SEED_ADMIN: "1"
+
+volumes:
+  emba-data:
+    # 固定 volume 名稱，不隨資料夾名改變，備份指令才能正確對應
+    name: emba-data
