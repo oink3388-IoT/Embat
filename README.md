@@ -2,6 +2,8 @@
 
 **版本 v1.4.0** · by STEVE IOT WORKSHOP · © 2026 STEVE IOT WORKSHOP. All rights reserved.
 
+> 📘 **完整圖文指南（PDF）**：[EMBA論文平台_Docker單機版安裝與使用指南.pdf](EMBA論文平台_Docker單機版安裝與使用指南.pdf)（安裝引導＋用戶使用指南，25 頁）
+
 不用申請雲端帳號、不用懂伺服器、不用打指令。你的 Windows 電腦裝好 Docker Desktop，
 下載幾個檔案、雙擊 `start.bat`，平台就跑在你自己電腦上，論文資料也存在自己電腦裡。
 
