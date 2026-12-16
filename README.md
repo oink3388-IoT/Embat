@@ -1,6 +1,6 @@
 # EMBA 論文寫作平台 — Docker 單機版安裝說明書
 
-**版本 v1.4.4** · by STEVE IOT WORKSHOP · © 2026 STEVE IOT WORKSHOP. All rights reserved.
+**版本 v1.5.0** · by STEVE IOT WORKSHOP · © 2026 STEVE IOT WORKSHOP. All rights reserved.
 
 不用申請雲端帳號、不用懂伺服器、不用打指令。你的 Windows 電腦裝好 Docker Desktop，
 下載幾個檔案、雙擊 `start.bat`，平台就跑在你自己電腦上，論文資料也存在自己電腦裡。
@@ -63,15 +63,15 @@
 
 ### 4.2 從 Releases 下載（平台本體，大檔案）
 
-點 GitHub 頁面右側（或上方）的 **Releases**，下載最新版 **v1.4.4** 的（直達連結：<https://github.com/oink3388-IoT/Embat/releases/tag/v1.4.4>）：
+點 GitHub 頁面右側（或上方）的 **Releases**，下載最新版 **v1.5.0** 的（直達連結：<https://github.com/oink3388-IoT/Embat/releases/tag/v1.5.0>）：
 
-> ⚠️ 請勿下載舊版 v1.4.0：舊版有「開啟原文沒反應」與「中文檔名 PDF 下載失敗」兩個問題，v1.4.4 已修復。已安裝舊版的同學，下載新 tar 匯入並更新 docker-compose.yml 版本號即可，資料不受影響。
+> ⚠️ 請勿下載舊版 v1.4.0：舊版有「開啟原文沒反應」與「中文檔名 PDF 下載失敗」兩個問題，v1.5.0 已修復。已安裝舊版的同學，下載新 tar 匯入並更新 docker-compose.yml 版本號即可，資料不受影響。
 
 ```
 emba-thesis-platform-1.4.4.tar
 ```
 
-把這個 tar 檔也放進同一個資料夾。tar 檔是平台本體（幾百 MB），因為 GitHub 一般檔案有 100 MB 上限，所以放在 Releases 區下載，不在 repo 本體裡。
+把這個 tar 檔也放進同一個資料夾。（註：v1.5.0 Release 內的 tar 檔名與映像標籤為 1.4.4，是同一份程式，屬正常現象，不用改名。）tar 檔是平台本體（幾百 MB），因為 GitHub 一般檔案有 100 MB 上限，所以放在 Releases 區下載，不在 repo 本體裡。
 
 下載完成後，你的資料夾應該有：`start.bat`、`stop.bat`、`backup.bat`、`docker-compose.yml`、`emba-thesis-platform-1.4.4.tar`（和 README.md）。
 
@@ -206,6 +206,6 @@ Docker Desktop 第一次啟動可能要求防火牆許可，選「允許存取�
 
 ## 十一、版本資訊
 
-- 目前版本：**v1.4.4**（2026-12-16）
+- 目前版本：**v1.5.0**（2026-12-16）
 - 平台本體 tar 檔請至本 repo 的 **Releases** 下載；repo 本體只放啟動腳本、設定檔與本說明書。
 - 問題回報：請聯絡平台提供者，並附上 start.bat 視窗畫面截圖，方便判斷問題。
