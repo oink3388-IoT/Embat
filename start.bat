@@ -41,6 +41,9 @@ if errorlevel 1 goto loadfail
 echo Image is ready.
 echo.
 
+rem Remove leftover container from another folder/project (data stays in volume)
+docker rm -f emba-thesis >nul 2>nul
+docker volume create emba-data >nul 2>nul
 echo [3/4] Starting the platform...
 docker compose up -d
 if errorlevel 1 goto upfail
