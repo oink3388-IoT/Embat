@@ -2,7 +2,7 @@
 # 用法：docker compose up -d  →  開 http://localhost:8000（首次 admin / admin，登入後強制改密碼）
 services:
   emba-thesis:
-    image: emba-thesis-platform:1.4.4
+    image: emba-thesis-platform:1.5.0
     container_name: emba-thesis
     ports:
       - "8000:8000"
