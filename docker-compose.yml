@@ -18,3 +18,4 @@ volumes:
   emba-data:
     # 固定 volume 名稱，不隨資料夾名改變，備份指令才能正確對應
     name: emba-data
+    external: true
