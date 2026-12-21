@@ -1,6 +1,6 @@
 # EMBA 論文寫作平台 — Docker 單機版安裝說明書
 
-**版本 v1.4.9** · by STEVE IOT WORKSHOP · © 2026 STEVE IOT WORKSHOP. All rights reserved.
+**版本 v1.6.8** · by STEVE IOT WORKSHOP · © 2026 STEVE IOT WORKSHOP. All rights reserved.
 
 不用申請雲端帳號、不用懂伺服器、不用打指令。你的 Windows 電腦裝好 Docker Desktop，
 下載幾個檔案、雙擊 `start.bat`，平台就跑在你自己電腦上，論文資料也存在自己電腦裡。
@@ -63,17 +63,19 @@
 
 ### 4.2 從 Releases 下載（平台本體，大檔案）
 
-點 GitHub 頁面右側（或上方）的 **Releases**，下載最新版 **v1.4.9** 的（直達連結：<https://github.com/oink3388-IoT/Embat/releases/tag/v.1.4.9>）：
+點 GitHub 頁面右側（或上方）的 **Releases**，下載最新版 **v1.6.8** 的（直達連結：<https://github.com/oink3388-IoT/Embat/releases/tag/v1.6.8>）：
 
-> ⚠️ 請勿下載舊版 v1.4.0：舊版有「開啟原文沒反應」與「中文檔名 PDF 下載失敗」兩個問題，v1.4.4 起已修復。已安裝舊版的同學，下載新 tar 匯入並更新 docker-compose.yml 版本號即可，資料不受影響。
+> ⚠️ 請勿下載舊版 v1.4.0：舊版有「開啟原文沒反應」與「中文檔名 PDF 下載失敗」兩個問題，v1.4.4 起已修復。已安裝舊版的同學：先雙擊 `backup.bat` 備份，再下載新 tar 匯入並更新 docker-compose.yml 版本號，資料不受影響。
+>
+> **v1.6.8 新增**（自 v1.4.9 以來）：論文檢查頁（研究問題對照、圖表清單、引用品質）、文獻批次配對 PDF（選資料夾掃描、內容配對）、封存完整性（封存/清空/還原涵蓋全部記錄）、管理員儲存空間管理（檔案清單與引用狀態、勾選刪除）、設定頁自行修改密碼、文獻排序中文在前且越新越前。
 
 ```
-emba-thesis-platform-1.4.9.tar
+emba-thesis-platform-1.6.8.tar
 ```
 
 把這個 tar 檔也放進同一個資料夾。tar 檔是平台本體（幾百 MB），因為 GitHub 一般檔案有 100 MB 上限，所以放在 Releases 區下載，不在 repo 本體裡。
 
-下載完成後，你的資料夾應該有：`start.bat`、`stop.bat`、`backup.bat`、`docker-compose.yml`、`emba-thesis-platform-1.4.9.tar`（和 README.md）。
+下載完成後，你的資料夾應該有：`start.bat`、`stop.bat`、`backup.bat`、`docker-compose.yml`、`emba-thesis-platform-1.6.8.tar`（和 README.md）。
 
 ---
 
@@ -82,7 +84,7 @@ emba-thesis-platform-1.4.9.tar
 **直接雙擊 `start.bat`**，不用打任何指令。它會自動完成：
 
 1. 檢查 Docker，沒開就幫你開啟 Docker Desktop 並等引擎就緒（第一次可能等 1–2 分鐘）
-2. 第一次自動匯入 `emba-thesis-platform-1.4.9.tar`（約需數分鐘，請耐心等，不要關閉視窗）
+2. 第一次自動匯入 `emba-thesis-platform-1.6.8.tar`（約需數分鐘，請耐心等，不要關閉視窗）
 3. 啟動平台
 4. 等網站回應後，自動開啟瀏覽器到 <http://localhost:8000>
 
@@ -97,7 +99,7 @@ emba-thesis-platform-1.4.9.tar
 在該資料夾按 Shift＋滑鼠右鍵 →「在終端機中開啟」（或開 PowerShell 後 `cd` 到該資料夾），執行：
 
 ```powershell
-docker load -i emba-thesis-platform-1.4.9.tar
+docker load -i emba-thesis-platform-1.6.8.tar
 docker compose up -d
 ```
 
@@ -157,7 +159,7 @@ docker compose up -d
 
 1. 先雙擊 `backup.bat` 備份。
 2. 到 Releases 下載新版 tar，放進平台資料夾。
-3. 把 `docker-compose.yml` 裡的 `image: emba-thesis-platform:1.4.9` 版本號改成新版本。
+3. 把 `docker-compose.yml` 裡的 `image: emba-thesis-platform:1.6.8` 版本號改成新版本。
 4. 雙擊 `start.bat`（會自動匯入新版 tar 並啟動）。
 
 資料在 volume 裡，不受更新影響，帳號密碼也不會變。
@@ -206,12 +208,14 @@ Docker Desktop 第一次啟動可能要求防火牆許可，選「允許存取�
 
 ## 十一、版本資訊
 
-- 目前版本：**v1.4.9**（2026-12-17）
-- v1.4.9 更新內容：
-  - Word 匯入自動補章節編號（第1章／1.1／1.1.1，多層次清單編號不再遺失）
-  - Word 匯入自動讀入封面基本資料（中英文題目、指導教授、研究生、學號、學程，只補空白不覆蓋）
-  - 匯入的參考文獻預設列入匯出，作者改為不引用才排除
-  - 匯入文件當匯出母版：匯出沿用原文件格式與頁首頁尾，圖表保留原位
-  - 母版匯出保留目錄、圖目錄、表格目錄三頁，不再遺失
+- 目前版本：**v1.6.8**（2026-12-21）
+- v1.6.8 更新內容（自 v1.4.9 以來）：
+  - 論文檢查頁：研究問題對照、圖表清單與目錄核對、引用品質與章節字數平衡
+  - 文獻批次配對 PDF：選資料夾掃描、讀 PDF 內容（DOI／標題／作者）配對、衝突自動處理
+  - 封存完整性：封存／清空／還原涵蓋全部論文記錄，不留殘留
+  - 管理員儲存空間管理：全部檔案清單、引用狀態（現行／封存／孤兒）、勾選確認才刪
+  - 設定頁自行修改帳戶密碼
+  - 文獻排序：中文在前、英文在後，組內越新的排越前面
+  - 文獻 PDF 上傳目錄改存資料 volume（/data/uploads），更新 image 不遺失
 - 平台本體 tar 檔請至本 repo 的 **Releases** 下載；repo 本體只放啟動腳本、設定檔與本說明書。
 - 問題回報：請聯絡平台提供者，並附上 start.bat 視窗畫面截圖，方便判斷問題。

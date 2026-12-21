@@ -30,12 +30,12 @@ echo Docker engine is ready.
 echo.
 
 echo [2/4] Checking platform image...
-docker image inspect emba-thesis-platform:1.4.9 >nul 2>nul
+docker image inspect emba-thesis-platform:1.6.8 >nul 2>nul
 if not errorlevel 1 goto imageready
-if not exist "emba-thesis-platform-1.4.9.tar" goto imageready
-echo First run: importing emba-thesis-platform-1.4.9.tar ...
+if not exist "emba-thesis-platform-1.6.8.tar" goto imageready
+echo First run: importing emba-thesis-platform-1.6.8.tar ...
 echo This can take a few minutes. Please wait.
-docker load -i emba-thesis-platform-1.4.9.tar
+docker load -i emba-thesis-platform-1.6.8.tar
 if errorlevel 1 goto loadfail
 :imageready
 echo Image is ready.
@@ -86,7 +86,7 @@ exit /b 1
 
 :loadfail
 echo [ERROR] Importing the tar file failed.
-echo Make sure emba-thesis-platform-1.4.9.tar is complete
+echo Make sure emba-thesis-platform-1.6.8.tar is complete
 echo and in the same folder as this file, then try again.
 pause
 exit /b 1
@@ -95,7 +95,7 @@ exit /b 1
 echo [ERROR] The platform failed to start.
 echo Possible causes:
 echo   1. Port 8000 is already used by another program.
-echo   2. emba-thesis-platform-1.4.9.tar is missing from this folder.
+echo   2. emba-thesis-platform-1.6.8.tar is missing from this folder.
 echo Fix the cause above, then double-click this file again.
 pause
 exit /b 1
