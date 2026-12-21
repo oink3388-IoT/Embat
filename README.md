@@ -219,4 +219,4 @@ Docker Desktop 第一次啟動可能要求防火牆許可，選「允許存取�
   - 文獻 PDF 上傳目錄改存資料 volume（/data/uploads），更新 image 不遺失
   - v1.6.9：Word 母版補掛、還原／匯出缺母版警告、匯入防呆提醒
 - 平台本體 tar 檔請至本 repo 的 **Releases** 下載；repo 本體只放啟動腳本、設定檔與本說明書。
-- 問題回報：請聯絡平台提供者，並附上 start.bat 視窗畫面截圖，方便判斷問題。
+- 問題回報：請聯絡平台提供者(Steve Wang : calbluez@gmail.com)，並附上 start.bat 視窗畫面截圖，方便判斷問題。
